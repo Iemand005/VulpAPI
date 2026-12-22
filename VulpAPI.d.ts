@@ -4,6 +4,8 @@
 export {};
 
 declare global {
+	interface VulpOS {}
+
 	type MessageType =
 		| "dialog-state"
 		| "open"
@@ -51,7 +53,7 @@ declare global {
 		loadStyleSheet(url: string): void;
 		loadScript(url: string, onLoad?: (ev?: Event) => any): void;
 		onLoad: (() => void) | null;
-		onVulpOS(callback: (os: any) => void): void;
+		onVulpOS(callback: (os: VulpOS) => void): void;
 		injectPolyfills(): void;
 		_script: HTMLScriptElement | null;
 	}

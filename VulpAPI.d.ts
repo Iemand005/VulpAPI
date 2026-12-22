@@ -1,5 +1,5 @@
 // Core type definitions for the VulpAPI library.
-/// <reference path="../Scripts/WebGraphics/types.d.ts" />
+/// <reference path="../WebGraphics/types.d.ts" />
 // The OS and apps import these via a reference to this file.
 
 export {};

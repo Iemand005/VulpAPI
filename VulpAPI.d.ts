@@ -1,10 +1,39 @@
 // Core type definitions for the VulpAPI library.
+/// <reference path="../Scripts/WebGraphics/types.d.ts" />
 // The OS and apps import these via a reference to this file.
 
 export {};
 
 declare global {
-	interface VulpOS {}
+	interface VulpOS {
+		wm: WindowManager;
+		windowManager: WindowManager;
+		fs: OmniFS;
+		am: AppManager;
+		settings: SettingsService;
+		flags: Flags;
+		Helpers: typeof Helpers;
+		UIBuilder: typeof UIBuilder;
+		graphics: GraphicsAPI;
+		requestGraphics(cb?: (api: GraphicsAPI) => void): GraphicsAPI;
+		ui: {
+			UI: any;
+			Tab: any;
+			TabScroller: typeof TabScroller;
+		};
+		to(element: string | Element): UIBuilder;
+		newTag(type?: string): UIBuilder;
+		open(path: string | File | URL | { appId?: string; name?: string; path?: string }): boolean;
+		openFile(path: string, args?: any, cb?: VfsCallback<any>): void;
+		openAppById(appId: string): Dialog | null;
+		pushNotification(notification: Notification): void;
+		mountConfig(cb?: VfsCallback<void>): void;
+		loadLayout(folder: string, cb: VfsCallback<{ [filename: string]: LayoutIconPosition }>): void;
+		saveLayout(folder: string, icons: { [filename: string]: LayoutIconPosition }, cb?: VfsCallback<void>): void;
+		loadIconLayout(cb: VfsCallback<{ [filename: string]: LayoutIconPosition }>): void;
+		saveIconLayout(icons: { [filename: string]: LayoutIconPosition }, cb?: VfsCallback<void>): void;
+		watchLayout(folder: string, fn: (icons: { [filename: string]: LayoutIconPosition }) => void): () => void;
+	}
 
 	type MessageType =
 		| "dialog-state"

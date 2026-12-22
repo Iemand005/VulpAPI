@@ -5,6 +5,13 @@
 export {};
 
 declare global {
+	interface AudioVisualizerData {
+		frequencyBins?: Uint8Array;
+		timeDomain?: Uint8Array;
+		binCount?: number;
+		timestamp?: number;
+	}
+
 	interface VulpOS {
 		wm: WindowManager;
 		windowManager: WindowManager;
@@ -16,6 +23,19 @@ declare global {
 		UIBuilder: typeof UIBuilder;
 		graphics: GraphicsAPI;
 		requestGraphics(cb?: (api: GraphicsAPI) => void): GraphicsAPI;
+		/** Latest audio visualizer data packet pushed by the music app. */
+		audioVisualizerData: AudioVisualizerData | null;
+		/** Live audio visualizer API. */
+		audioVisualizer: {
+			data: AudioVisualizerData | null;
+			register(callback: (data: AudioVisualizerData) => void): () => void;
+			unregister(callback: (data: AudioVisualizerData) => void): void;
+			push(data: AudioVisualizerData): void;
+		};
+		registerAudioVisualizer(callback: (data: AudioVisualizerData) => void): () => void;
+		unregisterAudioVisualizer(callback: (data: AudioVisualizerData) => void): void;
+		pushAudioVisualizerData(data: AudioVisualizerData): void;
+		onAudioVisualizerData(callback: (data: AudioVisualizerData) => void): () => void;
 		ui: {
 			UI: any;
 			Tab: any;

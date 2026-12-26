@@ -77,7 +77,8 @@ declare global {
 		| "os"
 		| "register-file-handler"
 		| "mount-directory"
-		| "get-mounted-directory";
+		| "get-mounted-directory"
+		| "wallpaper-event";
 
 	interface LVMessenger {
 		broadcast(target: any, type: MessageType, data?: any, id?: string): void;

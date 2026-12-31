@@ -46,7 +46,7 @@ declare global {
 		open(path: string | File | URL | { appId?: string; name?: string; path?: string }): boolean;
 		openFile(path: string, args?: any, cb?: VfsCallback<any>): void;
 		openAppById(appId: string): Dialog | null;
-		pushNotification(notification: Notification): void;
+		pushNotification(notification: Notification | string, appHint?: string | Application): HTMLElement | void;
 		mountConfig(cb?: VfsCallback<void>): void;
 		loadLayout(folder: string, cb: VfsCallback<{ [filename: string]: LayoutIconPosition }>): void;
 		saveLayout(folder: string, icons: { [filename: string]: LayoutIconPosition }, cb?: VfsCallback<void>): void;
